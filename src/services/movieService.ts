@@ -1,5 +1,4 @@
 import axios from "axios";
-import type { AxiosResponse } from "axios";
 import type { Movie } from "../types/movie";
 
 const API_URL = "https://api.themoviedb.org/3/search/movie";
@@ -18,10 +17,7 @@ export async function fetchMovies(query: string): Promise<Movie[]> {
     },
   };
 
-  const response: AxiosResponse<FetchMoviesResponse> = await axios.get(
-    API_URL,
-    config
-  );
+  const response = await axios.get<FetchMoviesResponse>(API_URL, config);
 
   return response.data.results;
 }
