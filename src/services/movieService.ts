@@ -3,21 +3,20 @@ import type { Movie } from "../types/movie";
 
 const API_URL = "https://api.themoviedb.org/3/search/movie";
 
-interface FetchMoviesResponse {
+export interface FetchMoviesResponse {
   results: Movie[];
+  total_pages: number;
 }
 
-export async function fetchMovies(query: string): Promise<Movie[]> {
+export async function fetchMovies(query: string, page: number): Promise<FetchMoviesResponse> {
   const token = import.meta.env.VITE_TMDB_API_KEY;
 
-  const config = {
-    params: { query },
+  const response = await axios.get<FetchMoviesResponse>(API_URL, {
+    params: { query, page },
     headers: {
       Authorization: `Bearer ${token}`,
     },
-  };
+  });
 
-  const response = await axios.get<FetchMoviesResponse>(API_URL, config);
-
-  return response.data.results;
+  return response.data;
 }

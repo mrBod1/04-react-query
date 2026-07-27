@@ -52,3 +52,7 @@
 .card:hover .title {
     background: rgba(0, 0, 0, 0.8);
 }
+
+.item {
+    list-style: none;
+}
